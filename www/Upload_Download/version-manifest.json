@@ -1,0 +1,65 @@
+{
+  "exe": {
+    "fileName": "GeoLogic.exe",
+    "versions": [
+      {
+        "version": "v1.0.1.356",
+        "uploadDate": "2026-11-24T02:29:54.200538Z",
+        "remotePath": "versions/GeoLogic_v1.0.1.356.exe",
+        "fileName": "GeoLogic.exe",
+        "fileSize": 15328256,
+        "googleFileId": "1-XCLwYtDFFtkQ6zcvH7Q5odq5H9dV333"
+      },
+      {
+        "version": "v1.0.1.357",
+        "uploadDate": "2026-12-21T05:35:24.464535Z",
+        "remotePath": "versions/GeoLogic_v1.0.1.357.exe",
+        "fileName": "GeoLogic.exe",
+        "fileSize": 15258112,
+        "googleFileId": "1I4pbG4utKwuhsSfLn1tKZM0CJcW1xXlP"
+      }
+    ]
+  },
+  "aliases": {
+    "fileName": "GeoLogic.aliases",
+    "versions": [
+      {
+        "version": "v1.0.1.356",
+        "uploadDate": "2026-11-24T02:29:56.756657Z",
+        "remotePath": "versions/GeoLogic_v1.0.1.356.aliases",
+        "fileName": "GeoLogic.aliases",
+        "fileSize": 38,
+        "googleFileId": "1PntapqlfqloNXzhG24SYfPR8dGegec1m"
+      },
+      {
+        "version": "v1.0.1.357",
+        "uploadDate": "2026-12-21T05:35:26.477264Z",
+        "remotePath": "versions/GeoLogic_v1.0.1.357.aliases",
+        "fileName": "GeoLogic.aliases",
+        "fileSize": 38,
+        "googleFileId": "1qwwBp6y7nXqPLLuisEFXETsuk_8nMkoJ"
+      }
+    ]
+  },
+  "ini": {
+    "fileName": "GeoLogic.ini",
+    "versions": [
+      {
+        "version": "v1.0.1.356",
+        "uploadDate": "2026-11-24T02:29:59.363758Z",
+        "remotePath": "versions/GeoLogic_v1.0.1.356.ini",
+        "fileName": "GeoLogic.ini",
+        "fileSize": 320,
+        "googleFileId": "1vNgTIRrFS0zbfERob9y21E7fUu1XGScA"
+      },
+      {
+        "version": "v1.0.1.357",
+        "uploadDate": "2026-12-21T05:35:28.744270Z",
+        "remotePath": "versions/GeoLogic_v1.0.1.357.ini",
+        "fileName": "GeoLogic.ini",
+        "fileSize": 320,
+        "googleFileId": "1f6XSoUV8U0dlfLseWw-Mba0bEzHwmVCk"
+      }
+    ]
+  }
+}

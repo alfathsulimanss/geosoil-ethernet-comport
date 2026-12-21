@@ -1,4 +1,5 @@
-import mysql.connector
+import pymysql
+from pymysql.cursors import DictCursor
 from config import DATABASE_CONFIG, TEST_TYPE_COLUMNS
 
 class DatabaseHandler:
@@ -9,10 +10,10 @@ class DatabaseHandler:
     def connect(self):
         """Establish database connection"""
         try:
-            self.connection = mysql.connector.connect(**DATABASE_CONFIG)
-            self.cursor = self.connection.cursor(dictionary=True)
+            self.connection = pymysql.connect(**DATABASE_CONFIG, cursorclass=DictCursor)
+            self.cursor = self.connection.cursor()
             return True
-        except mysql.connector.Error as err:
+        except pymysql.MySQLError as err:
             print(f"Database connection error: {err}")
             return False
     
@@ -21,7 +22,7 @@ class DatabaseHandler:
         try:
             if self.cursor:
                 self.cursor.close()
-            if self.connection and self.connection.is_connected():
+            if self.connection:
                 self.connection.close()
         except Exception as e:
             print(f"Disconnect error: {e}")
@@ -39,14 +40,28 @@ class DatabaseHandler:
             self.cursor.execute(query, (fileid, stage_name))
             result = self.cursor.fetchone()
             return result
-        except mysql.connector.Error as err:
+        except pymysql.MySQLError as err:
             print(f"Query error: {err}")
             return None
     
-    def get_testtype(self, fileid):
-        """Get testtype for a given fileid"""
+    def get_testtype(self, fileid, stage_name=None):
+        """Get testtype for a given fileid and optional stage name"""
         try:
-            # First, try to get testtype from stage or related tables
+            # Prefer the exact stage row when available so multi-stage files resolve correctly.
+            if stage_name is not None:
+                query = """
+                    SELECT s.testplan as testtype
+                    FROM stage s
+                    WHERE s.filename = %s AND s.stage = %s AND s.delete = 0
+                    LIMIT 1
+                """
+                self.cursor.execute(query, (fileid, stage_name))
+                result = self.cursor.fetchone()
+
+                if result and result.get('testtype'):
+                    return int(result['testtype'])
+
+            # Fall back to any stage row for the file if the exact stage lookup fails.
             query = """
                 SELECT DISTINCT s.testplan as testtype
                 FROM stage s
@@ -55,7 +70,7 @@ class DatabaseHandler:
             """
             self.cursor.execute(query, (fileid,))
             result = self.cursor.fetchone()
-            
+
             if result and result.get('testtype'):
                 return int(result['testtype'])
             
@@ -63,17 +78,17 @@ class DatabaseHandler:
             query = """
                 SELECT DISTINCT testtype
                 FROM historydata
-                WHERE fileid = %s
+                WHERE fileid = %s AND stage = %s
                 LIMIT 1
             """
-            self.cursor.execute(query, (fileid,))
+            self.cursor.execute(query, (fileid, stage_name))
             result = self.cursor.fetchone()
             
             if result and result.get('testtype'):
                 return int(result['testtype'])
             
             return None
-        except mysql.connector.Error as err:
+        except pymysql.MySQLError as err:
             print(f"Query error: {err}")
             return None
     
@@ -85,7 +100,7 @@ class DatabaseHandler:
             results = self.cursor.fetchall()
             columns = [row['COLUMN_NAME'] for row in results]
             return columns
-        except mysql.connector.Error as err:
+        except pymysql.MySQLError as err:
             print(f"Error getting columns: {err}")
             return []
     
@@ -100,7 +115,7 @@ class DatabaseHandler:
             self.cursor.execute(query, (fileid, stage_name))
             result = self.cursor.fetchone()
             return result['count'] if result else 0
-        except mysql.connector.Error as err:
+        except pymysql.MySQLError as err:
             print(f"Query error: {err}")
             return 0
     
@@ -117,14 +132,14 @@ class DatabaseHandler:
             results = self.cursor.fetchall()
             stages = [row['stage'] for row in results]
             return stages
-        except mysql.connector.Error as err:
+        except pymysql.MySQLError as err:
             print(f"Query error: {err}")
             return []
     
     def get_stage_data(self, fileid, stage_name):
         """Retrieve data for a specific stage"""
         try:
-            testtype = self.get_testtype(fileid)
+            testtype = self.get_testtype(fileid, stage_name)
             
             if not testtype or testtype not in TEST_TYPE_COLUMNS:
                 print(f"Invalid or missing test type: {testtype}")
@@ -170,7 +185,7 @@ class DatabaseHandler:
                 SELECT {col_list_str}
                 FROM historydata
                 WHERE fileid = %s AND stage = %s
-                ORDER BY elapsetime ASC
+                ORDER BY created_date ASC
             """
             
             print(f"Executing query for fileid={fileid}, stage={stage_name}")
@@ -191,8 +206,35 @@ class DatabaseHandler:
                 print(f"Available stages for fileid {fileid}: {available_stages}")
             
             return data, columns_info
-        except mysql.connector.Error as err:
+        except pymysql.MySQLError as err:
             print(f"Query error: {err}")
             import traceback
             traceback.print_exc()
             return None, None
+    
+    def get_stop_condition(self, fileid, stage_name):
+        """Get all stop condition messages for a specific stage"""
+        try:
+            # Query event table for all stop condition messages where the condition was met
+            query = "SELECT message FROM event WHERE fileid = %s AND stage = %s AND message LIKE %s ORDER BY created_date DESC"
+            self.cursor.execute(query, (fileid, stage_name, '%Stop Condition meet%'))
+            results = self.cursor.fetchall()
+            
+            if results:
+                stop_conditions = []
+                for result in results:
+                    if result.get('message'):
+                        message = result['message']
+                        # Extract only the stop condition part
+                        if 'Stop Condition' in message:
+                            start_idx = message.find('Stop Condition')
+                            stop_conditions.append(message[start_idx:])
+                        else:
+                            stop_conditions.append(message)
+                
+                return stop_conditions if stop_conditions else None
+            
+            return None
+        except pymysql.MySQLError as err:
+            print(f"Query error getting stop condition: {err}")
+            return None
