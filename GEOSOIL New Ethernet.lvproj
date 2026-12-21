@@ -31,8 +31,40 @@
 		<Item Name="SubVIs" Type="Folder" URL="../SubVIs">
 			<Property Name="NI.DISK" Type="Bool">true</Property>
 		</Item>
-		<Item Name="TestVI" Type="Folder" URL="../TestVI">
-			<Property Name="NI.DISK" Type="Bool">true</Property>
+		<Item Name="TestVI" Type="Folder">
+			<Item Name="check Channel to read.vi" Type="VI" URL="../TestVI/check Channel to read.vi"/>
+			<Item Name="create auto tab.vi" Type="VI" URL="../TestVI/create auto tab.vi"/>
+			<Item Name="Programmatically populate tree control.vi" Type="VI" URL="../TestVI/Programmatically populate tree control.vi"/>
+			<Item Name="Programmatically Populate Tree Control_LV2012_NI Verified.vi" Type="VI" URL="../TestVI/Programmatically Populate Tree Control_LV2012_NI Verified.vi"/>
+			<Item Name="Setup PID.vi" Type="VI" URL="../TestVI/Setup PID.vi"/>
+			<Item Name="test calc T50 T90 T100.vi" Type="VI" URL="../TestVI/test calc T50 T90 T100.vi"/>
+			<Item Name="test CRUD device.vi" Type="VI" URL="../TestVI/test CRUD device.vi"/>
+			<Item Name="test CRUD job.vi" Type="VI" URL="../TestVI/test CRUD job.vi"/>
+			<Item Name="test CRUD sample.vi" Type="VI" URL="../TestVI/test CRUD sample.vi"/>
+			<Item Name="test CRUD stage.vi" Type="VI" URL="../TestVI/test CRUD stage.vi"/>
+			<Item Name="test data editor.vi" Type="VI" URL="../TestVI/test data editor.vi"/>
+			<Item Name="test load graph and plot t90.vi" Type="VI" URL="../TestVI/test load graph and plot t90.vi"/>
+			<Item Name="test notifier.vi" Type="VI" URL="../TestVI/test notifier.vi"/>
+			<Item Name="test open previous test.vi" Type="VI" URL="../TestVI/test open previous test.vi"/>
+			<Item Name="test ping device.vi" Type="VI" URL="../TestVI/test ping device.vi"/>
+			<Item Name="test plot t90.vi" Type="VI" URL="../TestVI/test plot t90.vi"/>
+			<Item Name="test presicion.vi" Type="VI" URL="../TestVI/test presicion.vi"/>
+			<Item Name="test queue.vi" Type="VI" URL="../TestVI/test queue.vi"/>
+			<Item Name="test read api.vi" Type="VI" URL="../TestVI/test read api.vi"/>
+			<Item Name="test read reg.vi" Type="VI" URL="../TestVI/test read reg.vi"/>
+			<Item Name="test read UDP low.vi" Type="VI" URL="../TestVI/test read UDP low.vi"/>
+			<Item Name="test read UDP.vi" Type="VI" URL="../TestVI/test read UDP.vi"/>
+			<Item Name="test report api.vi" Type="VI" URL="../TestVI/test report api.vi"/>
+			<Item Name="Test round to nearest.vi" Type="VI" URL="../TestVI/Test round to nearest.vi"/>
+			<Item Name="test RTM.vi" Type="VI" URL="../TestVI/test RTM.vi"/>
+			<Item Name="test security.vi" Type="VI" URL="../TestVI/test security.vi"/>
+			<Item Name="test stop.vi" Type="VI" URL="../TestVI/test stop.vi"/>
+			<Item Name="Test Tab.vi" Type="VI" URL="../TestVI/Test Tab.vi"/>
+			<Item Name="test Update Device.vi" Type="VI" URL="../TestVI/test Update Device.vi"/>
+			<Item Name="TEST VISA - Write CMD.vi" Type="VI" URL="../TestVI/TEST VISA - Write CMD.vi"/>
+			<Item Name="test VISA.vi" Type="VI" URL="../TestVI/test VISA.vi"/>
+			<Item Name="test write api.vi" Type="VI" URL="../TestVI/test write api.vi"/>
+			<Item Name="Update Job File to new template.vi" Type="VI" URL="../TestVI/Update Job File to new template.vi"/>
 		</Item>
 		<Item Name="Variables" Type="Folder" URL="../Variables">
 			<Property Name="NI.DISK" Type="Bool">true</Property>
@@ -382,7 +414,6 @@
 				<Property Name="App_INI_aliasGUID" Type="Str">{664852E1-DD27-47D3-A53F-EA3872939FD0}</Property>
 				<Property Name="App_INI_GUID" Type="Str">{6D40DBDE-B268-44D7-AC8D-2F2D3D4EEAF8}</Property>
 				<Property Name="App_serverConfig.httpPort" Type="Int">8002</Property>
-				<Property Name="Bld_autoIncrement" Type="Bool">true</Property>
 				<Property Name="Bld_buildCacheID" Type="Str">{0DD3987A-8519-458C-8408-AB1BED7DF817}</Property>
 				<Property Name="Bld_buildSpecName" Type="Str">My Application</Property>
 				<Property Name="Bld_excludeInlineSubVIs" Type="Bool">true</Property>
@@ -391,7 +422,7 @@
 				<Property Name="Bld_localDestDir" Type="Path">/C/Users/ralfsuliman/Desktop/EXE/Geosoil New Controller Multi Comm</Property>
 				<Property Name="Bld_modifyLibraryFile" Type="Bool">true</Property>
 				<Property Name="Bld_previewCacheID" Type="Str">{FEADE620-7DED-4497-8ED4-6A56AAE1F777}</Property>
-				<Property Name="Bld_version.build" Type="Int">353</Property>
+				<Property Name="Bld_version.build" Type="Int">356</Property>
 				<Property Name="Bld_version.major" Type="Int">1</Property>
 				<Property Name="Bld_version.patch" Type="Int">1</Property>
 				<Property Name="Destination[0].destName" Type="Str">GeoLogic.exe</Property>
@@ -413,7 +444,7 @@
 				<Property Name="Destination[4].path.type" Type="Str">&lt;none&gt;</Property>
 				<Property Name="DestinationCount" Type="Int">5</Property>
 				<Property Name="Exe_iconItemID" Type="Ref">/My Computer/Documents/favicon.ico</Property>
-				<Property Name="Source[0].itemID" Type="Str">{5CD6C939-C8D6-46CF-B526-09DDB1A1C621}</Property>
+				<Property Name="Source[0].itemID" Type="Str">{AB3B4F2C-CB98-468A-BC22-668220381ACA}</Property>
 				<Property Name="Source[0].type" Type="Str">Container</Property>
 				<Property Name="Source[1].destinationIndex" Type="Int">0</Property>
 				<Property Name="Source[1].itemID" Type="Ref">/My Computer/Main.vi</Property>
@@ -434,7 +465,7 @@
 				<Property Name="Source[103].itemID" Type="Ref">/My Computer/SubVIs/Report - Generate Report.vi</Property>
 				<Property Name="Source[103].type" Type="Str">VI</Property>
 				<Property Name="Source[104].destinationIndex" Type="Int">0</Property>
-				<Property Name="Source[104].itemID" Type="Ref">/My Computer/SubVIs/Report - Parse Data to TDMS (SubVI).vi</Property>
+				<Property Name="Source[104].itemID" Type="Ref"></Property>
 				<Property Name="Source[104].type" Type="Str">VI</Property>
 				<Property Name="Source[105].destinationIndex" Type="Int">0</Property>
 				<Property Name="Source[105].itemID" Type="Ref">/My Computer/SubVIs/Run - API Logging (SubVI).vi</Property>

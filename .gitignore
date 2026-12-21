@@ -24,3 +24,7 @@ API/Upload_Download/credentials.json
 API/Upload_Download/token.pickle
 *.pickle
 API/*.sql
+
+www/Upload_Download/credentials.json
+www/Upload_Download/token.pickle
+www/*.sql
