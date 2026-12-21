@@ -687,7 +687,7 @@
 				<Property Name="Source[34].itemID" Type="Ref">/My Computer/SubVIs/Station - Config File.vi</Property>
 				<Property Name="Source[34].type" Type="Str">VI</Property>
 				<Property Name="Source[35].destinationIndex" Type="Int">0</Property>
-				<Property Name="Source[35].itemID" Type="Ref">/My Computer/SubVIs/Station - Create New Station (SubVI).vi</Property>
+				<Property Name="Source[35].itemID" Type="Ref"></Property>
 				<Property Name="Source[35].type" Type="Str">VI</Property>
 				<Property Name="Source[36].destinationIndex" Type="Int">0</Property>
 				<Property Name="Source[36].itemID" Type="Ref">/My Computer/SubVIs/Station - Search Serial Number by Device Name.vi</Property>
